@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>테니스 일지</title>
+  <meta name="description" content="나만의 테니스 연습 일지 앱 – 연습 기록을 달력에서 바로 확인하세요." />
+  <meta name="theme-color" content="#DFFF00" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───── HEADER ───── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <span class="app-icon">🎾</span>
+      <h1>테니스 일지</h1>
+      <span class="badge" id="monthBadge"></span>
+    </div>
+  </header>
+
+  <!-- ───── CALENDAR ───── -->
+  <section class="calendar-section">
+    <div class="cal-nav">
+      <button class="nav-btn" id="prevBtn" aria-label="이전 달">&#8592;</button>
+      <span class="cal-title" id="calTitle"></span>
+      <button class="nav-btn" id="nextBtn" aria-label="다음 달">&#8594;</button>
+    </div>
+    <div class="cal-weekdays">
+      <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </section>
+
+  <!-- ───── STATS BAR ───── -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num" id="statMonth">0</span>
+      <span class="stat-label">이번 달 연습</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num" id="statTotal">0</span>
+      <span class="stat-label">누적 연습</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num" id="statStreak">0</span>
+      <span class="stat-label">연속 일수</span>
+    </div>
+  </div>
+
+  <!-- ───── RECENT LOG ───── -->
+  <section class="recent-section">
+    <h2 class="section-title">최근 기록</h2>
+    <div class="recent-list" id="recentList"></div>
+  </section>
+
+  <!-- ───── BOTTOM SHEET MODAL ───── -->
+  <div class="overlay" id="overlay"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalDate">
+    <div class="modal-handle"></div>
+
+    <div class="modal-header">
+      <div>
+        <p class="modal-date-label">선택한 날짜</p>
+        <h2 class="modal-date" id="modalDate"></h2>
+      </div>
+      <button class="close-btn" id="closeBtn" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <label class="field-label" for="practiceInput">🎾 오늘 한 연습</label>
+      <textarea id="practiceInput" class="field-input" rows="3" placeholder="예: 포핸드 스트로크 200개, 서브 연습, 풋워크 드릴…"></textarea>
+
+      <label class="field-label" for="improveInput">💡 앞으로 필요한 연습 (보완점)</label>
+      <textarea id="improveInput" class="field-input" rows="3" placeholder="예: 백핸드 컨트롤 향상, 네트 플레이 연습…"></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-save" id="saveBtn">💾 저장하기</button>
+      <button class="btn-close" id="cancelBtn">닫기</button>
+    </div>
+  </div>
+
+  <!-- ───── TOAST ───── -->
+  <div class="toast" id="toast">✅ 저장되었습니다!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
